@@ -1,172 +1,90 @@
-@import url('https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Oswald&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Secular+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Kdam+Thmor+Pro&display=swap');
-* {
-    margin: 0;
-    padding: 0;
+
+:root{
+    --bg-1: #f6f9ff;
+    --bg-2: #eef2ff;
+    --accent: #6C63FF; /* primary accent */
+    --accent-2: #36C6C6; /* secondary accent */
+    --muted: #6b7280;
+    --card-bg: #ffffff;
+    --glass: rgba(255,255,255,0.6);
+    --text: #0f172a;
+    --radius: 12px;
 }
 
-.title {
-    margin-left: 5rem;
-    width: 70rem;
-    font-size: 35px;
-    font-family: 'Kdam Thmor Pro';
-    text-align: center;
-    color: black;
-    padding-top: 30px;
-    text-decoration-style: solid;
-    box-shadow: 50in;
-    filter: drop-shadow(50px 50px 50px rgb(153, 135, 243));
-    align-items: center;
-    align-self: center;
-    align-content: center;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
-.subtitle {
-    margin-left: 5rem;
-    width: 70rem;
-    font-size: 25px;
-    font-family: 'Kdam Thmor Pro';
-    text-align: center;
-    color: whitesmoke;
-    padding-top: 10px;
-    box-shadow: 10in;
-    filter: drop-shadow(5px 5px rgb(153, 135, 243));
-    align-items: center;
-    align-self: center;
-    align-content: center;
-}
-
-.nav {
-    color: black;
-    text-decoration-style: solid;
-    font-family: 'Secular One';
-    font-size: 20px;
-}
-
-body {
-    background: linear-gradient(180deg, rgba(75, 123, 236, 0.8), rgba(140, 122, 230, 1.0));
-    margin: 0;
-    padding: 0;
-}
-
-.card {
-    align-items: center;
-    border-style: hidden;
-}
-
-.card-text1 {
-    font-family: 'Secular One';
-    font-size: 30px;
-    text-align: center;
-    font-style: solid;
-    box-shadow: 10in;
-    text-decoration: solid;
-}
-
-.card-text {
-    font-family: 'Secular One';
-    font-size: 22px;
-    text-decoration: solid;
-    box-shadow: 10in;
-    text-decoration: black;
-}
-
-.card-title {
-    font-family: 'Secular One';
-    font-size: 30px;
-    text-decoration: solid;
-    box-shadow: 10in;
-    text-decoration: black;
-}
-
-.center {
-    align-items: center;
-    align-self: center;
-    align-content: center;
-}
-
-.text1 {
-    font-family: 'Roboto';
-    font-size: 25px;
-    text-align: center;
-    font-style: oblique;
-    align-items: baseline;
-    box-shadow: 60in;
-}
-
-.shadow {
-    box-shadow: 5px 5px;
-    filter: drop-shadow(5px 5px rgb(153, 135, 243));
-}
-
-.drop {
-    margin-left: 1rem;
-    text-align: center;
-    font-size: 20px;
-    font-family: 'Roboto';
-    width: 70rem;
-    align-items: center;
-    align-self: center;
-    align-self: center;
-}
-
+html,body{height:100%;overflow-x:hidden}
+/* prevent unexpected horizontal scroll */
 body{
-    max-width: fit-content;
+    font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
 }
 
-.dropd {
-    margin-left: 2rem;
-    text-align: center;
-    font-size: 20px;
-    font-family: 'Roboto';
-    width: 70rem;
-    align-items: center;
-    align-self: center;
-    align-self: center;
-    
+.container{width:100%;max-width:1200px;margin:0 auto;padding:1rem}
+
+/* Header / Title */
+.header{display:flex;flex-direction:column;align-items:center;gap:0.25rem;padding:1rem 0}
+.title{font-family:'Secular One', 'Oswald', sans-serif;font-size:clamp(1.4rem,2.5vw,2.2rem);color:var(--text);text-align:center}
+.subtitle{font-size:clamp(1rem,1.8vw,1.2rem);color:var(--muted);text-align:center}
+
+/* Navigation */
+.nav{display:flex;gap:1rem;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;color:var(--text)}
+
+/* Card / Graph containers */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.graph-card{background:var(--card-bg);padding:1rem;border-radius:var(--radius);box-shadow:0 8px 20px rgba(16,24,40,0.08);overflow:hidden}
+.graph-card .card-title{font-family:'Oswald',sans-serif;font-size:1.05rem;color:var(--text);margin-bottom:0.5rem}
+.graph-card .card-sub{font-size:0.9rem;color:var(--muted);margin-bottom:0.75rem}
+
+/* Chart canvas sizing (works with Chart.js or plain canvas/svg) */
+.chart{width:100%;height:320px;display:block}
+.chart canvas{width:100% !important;height:100% !important}
+
+/* ensure images, svgs and iframes don't cause horizontal overflow */
+img,svg,canvas,iframe{max-width:100%;height:auto;display:block}
+
+/* Accent decorations for graphs */
+.legend-badge{display:inline-flex;align-items:center;gap:0.5rem}
+.legend-swatch{width:12px;height:12px;border-radius:3px}
+.swatch-primary{background:var(--accent)}
+.swatch-secondary{background:var(--accent-2)}
+
+/* Tooltip / hover */
+.tooltip{background:rgba(15,23,42,0.95);color:white;padding:0.5rem 0.65rem;border-radius:8px;font-size:0.85rem}
+
+/* Buttons */
+.btn{font-family:'Oswald',sans-serif;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:0.6rem 1rem;border:none;border-radius:10px;cursor:pointer;box-shadow:0 6px 18px rgba(108,99,255,0.18);transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(108,99,255,0.18)}
+.btn.ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);color:var(--text)}
+
+/* Footer */
+.class_footer{text-transform:uppercase;font-size:0.9rem;background:transparent;color:var(--muted);font-family:'Oswald',sans-serif;padding:1rem 0;text-align:center}
+
+/* Utility text */
+.muted{color:var(--muted)}
+
+/* Responsive rules */
+@media (max-width: 980px){
+    .grid{grid-template-columns:repeat(1,1fr)}
+    .chart{height:260px}
 }
 
-.dropdd {
-    margin-left: 3rem;
-    text-align: center;
-    font-size: 20px;
-    font-family: 'Roboto';
-    width: 70rem;
-    align-items: center;
-    align-self: center;
-    align-self: center;
+@media (max-width:480px){
+    .container{padding:0.75rem}
+    .header{padding:0.5rem 0}
+    .title{font-size:1.25rem}
+    .subtitle{font-size:0.95rem}
+    .graph-card{padding:0.75rem;border-radius:10px}
+    .chart{height:200px}
+    .btn{padding:0.5rem 0.75rem;font-size:0.95rem}
 }
 
-.shadowdrop {
-    box-shadow: 6px 6px rgba(223, 196, 117, 0.3);
-    box-sizing: border-box;
-}
-
-.name-data {
-    font-family: "Secular One";
-}
-
-.class_footer {
-    text-transform: uppercase;
-    font-size: 18px;
-    background-color: rgb(172, 156, 249);
-    color: black;
-    font-family: 'Oswald';
-}
-
-.drop_shadow {
-    filter: drop-shadow(5px 5px rgb(153, 135, 243));
-}
-
-.bttn{
-    font-family: 'Oswald';
-    font-size: 30px;
-    background:turquoise;
-    align-items: center;
-    align-self: center;
-    align-content: center;
-    text-align: center;
-}
+/* Small helper classes kept for compatibility with existing markup */
+.name-data{font-family:'Oswald',sans-serif}
+.shadowdrop{box-shadow:0 6px 18px rgba(16,24,40,0.06);border-radius:var(--radius)}
